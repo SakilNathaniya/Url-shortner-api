@@ -51,36 +51,33 @@ For local development, you can also create a .env.local to override .env variabl
 
 ## Enivorement Variables
 
-2. Environment Variables:
-
 .env example:
-# Server
+Server
 PORT=3000
 NODE_ENV=development
 BASE_URL=http://localhost:3000
 
-# Database
+Database
 DB_HOST=url-shortener-db
 DB_PORT=5432
 DB_USERNAME=postgres
 DB_PASSWORD=your_db_password_here
 DB_DATABASE=url-shortner
 
-# Redis
+Redis
 REDIS_HOST=url-shortener-redis
 REDIS_PORT=6379
 
-# Rate Limiting
+Rate Limiting
 RATE_LIMIT_MAX=10
 RATE_LIMIT_WINDOW_MS=3600000
 
-# Short Code
+Short Code
 CODE_LENGTH=6
 CACHE_TTL=86400
 Use .env.local with DB_HOST=localhost and REDIS_HOST=127.0.0.1 when running locally without Docker.
 
 ## Scripts
-3. Scripts :
 
 This project uses nps and nps-utils for task automation.
 
@@ -93,8 +90,6 @@ nps copy	Copy .env file to dist
 nps build:clean	Clean and build the project
 
 ## Project Structure
-4. Project Structure:
-
 .
 ├── src
 │   ├── app.ts              # Express app setup
@@ -117,7 +112,6 @@ nps build:clean	Clean and build the project
 └── tsconfig.json
 
 ## Usage
-5. Usage:
 
 Run locally with hot reload
 
@@ -137,7 +131,6 @@ json
 }
 
 ## API Endpoints
-6. Api Endpoints:
 
 GET /api → API metadata
 
@@ -146,7 +139,6 @@ GET /health → Health check
 Additional endpoints can be added under src/core/controllers and will be auto-discovered by routing-controllers.
 
 ## Docker Setup
-7. Docker Setup:
 
 To run the application with Docker:
 
@@ -182,7 +174,6 @@ Inside Docker, .env hostnames (url-shortener-db, url-shortener-redis) are used.
 Locally, override with .env.local (localhost, 127.0.0.1).
 
 ## Contributing
-8. Contributing:
 
 Fork the repository
 
@@ -195,6 +186,5 @@ Push to branch: git push origin feature/my-feature
 Open a Pull Request
 
 ## License
-9. License:
 
 This project is licensed under the ISC License.
