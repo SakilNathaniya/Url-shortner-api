@@ -38,11 +38,10 @@ It provides a clean architecture with dependency injection, automatic database m
 ```bash
 git clone https://github.com/SakilNathaniya/Url-shortner-api.git
 cd url-shortener
+
 2. Install dependencies
-bash
 npm install
 3. Setup environment variables
-bash
 cp .env.example .env
 Create .env.local when running locally without Docker.
 
