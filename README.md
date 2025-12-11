@@ -31,120 +31,109 @@ It provides a clean architecture with dependency injection, automatic database m
 - [License](#license)
 
 ---
+🔧 Installation
+1. Clone the repository
+git clone https://github.com/SakilNathaniya/Url-shortner-api.git
+cd url-shortner-api
 
-## Installation
-
-1. Clone the repository:
-
-git clone https://github.com/your-username/url-shortener.git
-cd url-shortener
-Install dependencies:
-
-Copy code
+2. Install dependencies
 npm install
-Copy .env.example to .env and update the values:
 
-bash
-Copy code
+3. Setup environment variables
 cp .env.example .env
-For local development, you can also create a .env.local to override .env variables.
 
-## Enivorement Variables
 
-.env example:
-Server
+If running locally without Docker, also create .env.local.
+
+🌱 Environment Variables
+.env example
+# Server
 PORT=3000
 NODE_ENV=development
 BASE_URL=http://localhost:3000
 
-Database
+# Database
 DB_HOST=url-shortener-db
 DB_PORT=5432
 DB_USERNAME=postgres
 DB_PASSWORD=your_db_password_here
 DB_DATABASE=url-shortner
 
-Redis
+# Redis
 REDIS_HOST=url-shortener-redis
 REDIS_PORT=6379
 
-Rate Limiting
+# Rate Limiting
 RATE_LIMIT_MAX=10
 RATE_LIMIT_WINDOW_MS=3600000
 
-Short Code
+# Short Code
 CODE_LENGTH=6
 CACHE_TTL=86400
-Use .env.local with DB_HOST=localhost and REDIS_HOST=127.0.0.1 when running locally without Docker.
 
-## Scripts
+Local development (.env.local)
+DB_HOST=localhost
+REDIS_HOST=127.0.0.1
 
-This project uses nps and nps-utils for task automation.
-
-Script	Description
-npm start serve	Run development server with linting and hot reload
-npm run build	Compile TypeScript into dist directory
-nps lint	Run TSLint on all source files
-nps clean	Remove dist directory
-nps copy	Copy .env file to dist
-nps build:clean	Clean and build the project
-
-## Project Structure
+📜 Scripts
+Command	Description
+npm start serve	Run dev server with hot reload
+npm run build	Compile TypeScript → dist
+nps lint	Run TSLint
+nps clean	Remove dist folder
+nps copy	Copy .env to dist
+nps build:clean	Clean + build project
+📁 Project Structure
 .
 ├── src
 │   ├── app.ts              # Express app setup
 │   ├── server.ts           # Entry point
-│   ├── config              # DB, Redis, env configurations
+│   ├── config              # DB, Redis, env configs
 │   ├── core
 │   │   ├── controllers     # Routing controllers
 │   │   ├── middlewares     # Custom middlewares
 │   │   ├── services        # Service layer
-│   │   ├── repositories    # Custom middlewares
+│   │   ├── repositories    # Data layer
 │   │   └── models          # TypeORM entities
-│   └── migrations          # TypeORM migrations
-│   └── utils               # Util helpers
-├── dist                    # Compiled JS output
+│   ├── migrations          # DB migrations
+│   └── utils               # Helpers
+├── dist
 ├── .env
 ├── .env.local
-├── .env.dev
 ├── package.json
-├── package.scripts.js       # NPS scripts
+├── package.scripts.js
 └── tsconfig.json
 
-## Usage
+▶️ Usage
 
-Run locally with hot reload
+Run locally with hot reload:
 
 npm start serve
 
 Health Check
-
-http
 GET /health
-Response:
 
-json
+
+Example response:
+
 {
   "status": "ok",
   "timestamp": "2025-12-11T13:00:00.000Z",
   "env": "development"
 }
 
-## API Endpoints
+🔗 API Endpoints
+Method	Endpoint	Description
+GET	/api	API metadata
+GET	/health	Health check
+POST	/api/url	Create short URL
+GET	/:shortId	Redirect to long URL
 
-GET /api → API metadata
+Controllers under src/core/controllers are auto-discovered.
 
-GET /health → Health check
-
-Additional endpoints can be added under src/core/controllers and will be auto-discovered by routing-controllers.
-
-## Docker Setup
-
-To run the application with Docker:
-
-yaml
-Copy code
+🐳 Docker Setup
 version: '3.9'
+
 services:
   db:
     image: postgres:15
@@ -169,22 +158,27 @@ services:
     depends_on:
       - db
       - redis
-Inside Docker, .env hostnames (url-shortener-db, url-shortener-redis) are used.
 
-Locally, override with .env.local (localhost, 127.0.0.1).
 
-## Contributing
+Inside Docker use:
 
-Fork the repository
+DB_HOST=url-shortener-db
+REDIS_HOST=url-shortener-redis
 
-Create your feature branch: git checkout -b feature/my-feature
 
-Commit changes: git commit -am 'Add some feature'
+Locally override with:
 
-Push to branch: git push origin feature/my-feature
+DB_HOST=localhost
+REDIS_HOST=127.0.0.1
 
-Open a Pull Request
+🤝 Contributing
+git checkout -b feature/my-feature
+git commit -am "Add some feature"
+git push origin feature/my-feature
 
-## License
+
+Then open a Pull Request.
+
+📄 License
 
 This project is licensed under the ISC License.
