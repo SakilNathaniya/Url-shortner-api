@@ -36,12 +36,10 @@ It provides a clean architecture with dependency injection, automatic database m
 
 1. Clone the repository:
 
-```bash
 git clone https://github.com/your-username/url-shortener.git
 cd url-shortener
 Install dependencies:
 
-bash
 Copy code
 npm install
 Copy .env.example to .env and update the values:
@@ -51,11 +49,11 @@ Copy code
 cp .env.example .env
 For local development, you can also create a .env.local to override .env variables.
 
-Environment Variables
-.env example:
+## Enivorement Variables
 
-env
-Copy code
+2. Environment Variables:
+
+.env example:
 # Server
 PORT=3000
 NODE_ENV=development
@@ -81,7 +79,9 @@ CODE_LENGTH=6
 CACHE_TTL=86400
 Use .env.local with DB_HOST=localhost and REDIS_HOST=127.0.0.1 when running locally without Docker.
 
-Scripts
+## Scripts
+3. Scripts :
+
 This project uses nps and nps-utils for task automation.
 
 Script	Description
@@ -92,9 +92,9 @@ nps clean	Remove dist directory
 nps copy	Copy .env file to dist
 nps build:clean	Clean and build the project
 
-Project Structure
-bash
-Copy code
+## Project Structure
+4. Project Structure:
+
 .
 ├── src
 │   ├── app.ts              # Express app setup
@@ -115,10 +115,12 @@ Copy code
 ├── package.json
 ├── package.scripts.js       # NPS scripts
 └── tsconfig.json
-Usage
+
+## Usage
+5. Usage:
+
 Run locally with hot reload
 
-bash
 npm start serve
 
 Health Check
@@ -133,14 +135,19 @@ json
   "timestamp": "2025-12-11T13:00:00.000Z",
   "env": "development"
 }
-API Endpoints
+
+## API Endpoints
+6. Api Endpoints:
+
 GET /api → API metadata
 
 GET /health → Health check
 
 Additional endpoints can be added under src/core/controllers and will be auto-discovered by routing-controllers.
 
-Docker Setup
+## Docker Setup
+7. Docker Setup:
+
 To run the application with Docker:
 
 yaml
@@ -174,7 +181,9 @@ Inside Docker, .env hostnames (url-shortener-db, url-shortener-redis) are used.
 
 Locally, override with .env.local (localhost, 127.0.0.1).
 
-Contributing
+## Contributing
+8. Contributing:
+
 Fork the repository
 
 Create your feature branch: git checkout -b feature/my-feature
@@ -185,5 +194,7 @@ Push to branch: git push origin feature/my-feature
 
 Open a Pull Request
 
-License
+## License
+9. License:
+
 This project is licensed under the ISC License.
