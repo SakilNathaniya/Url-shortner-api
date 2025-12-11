@@ -31,7 +31,7 @@ It provides a clean architecture with dependency injection, automatic database m
 - [License](#license)
 
 ---
-## 🔧 Installation
+## Installation
 
 ### 1. Clone the repository
 
@@ -40,18 +40,15 @@ git clone https://github.com/SakilNathaniya/Url-shortner-api.git
 cd url-shortener
 2. Install dependencies
 bash
-Copy code
 npm install
 3. Setup environment variables
 bash
-Copy code
 cp .env.example .env
 Create .env.local when running locally without Docker.
 
 🌱 Environment Variables
 .env example
 env
-Copy code
 # Server
 PORT=3000
 NODE_ENV=development
@@ -75,12 +72,13 @@ RATE_LIMIT_WINDOW_MS=3600000
 # Short Code
 CODE_LENGTH=6
 CACHE_TTL=86400
+
 For local development (.env.local)
 env
-Copy code
 DB_HOST=localhost
 REDIS_HOST=127.0.0.1
-📜 Scripts
+
+Scripts
 Command	Description
 npm start serve	Run development server with lint + hot reload
 npm run build	Compile TypeScript → dist
@@ -89,9 +87,7 @@ nps clean	Remove dist directory
 nps copy	Copy .env to dist
 nps build:clean	Clean + build project
 
-📁 Project Structure
-bash
-Copy code
+Project Structure
 .
 ├── src
 │   ├── app.ts              # Express app setup
@@ -111,37 +107,32 @@ Copy code
 ├── package.json
 ├── package.scripts.js
 └── tsconfig.json
-▶️ Usage
-Run locally with hot reload:
 
-bash
-Copy code
-npm start serve
+▶Usage
+Run locally with hot reload: npm start serve
+
 Health Check
-bash
-Copy code
 GET /health
 Example response:
 
 json
-Copy code
 {
   "status": "ok",
   "timestamp": "2025-12-11T13:00:00.000Z",
   "env": "development"
 }
-🔗 API Endpoints
-Method	Endpoint	Description
-GET	/api	API metadata
-GET	/health	Health check
-POST	/api/url	Create short URL
-GET	/:shortId	Redirect to long URL
+
+API Endpoints
+Method	  Endpoint	  Description
+GET	       /api	      API metadata
+GET	       /health	  Health check
+POST	   /api/url	  Create short URL
+GET	       /:shortId  Redirect to long URL
 
 Controllers under src/core/controllers are auto-discovered.
 
-🐳 Docker Setup
+Docker Setup
 yaml
-Copy code
 version: '3.9'
 services:
   db:
@@ -180,12 +171,10 @@ DB_HOST=localhost
 REDIS_HOST=127.0.0.1
 
 🤝 Contributing
-bash
-Copy code
 git checkout -b feature/my-feature
 git commit -am "Add some feature"
 git push origin feature/my-feature
 Then open a Pull Request.
 
-📄 License
+License
 This project is licensed under the ISC License.
